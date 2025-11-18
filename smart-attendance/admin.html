@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css?v=1.0.4" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <img src="icons/dut.png" alt="DUT Logo" class="dut-logo" />
+    <h1 class="portal-title">Admin Dashboard</h1>
+  </header>
+
+  <nav class="navbar">
+    <a href="#" id="dashboardTab">Dashboard</a>
+    <a href="#" id="manageUsersTab">Manage Users</a>
+    <a href="#" id="reportsTab">Reports</a>
+    <a href="#" id="profileTab">Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+
+  <!-- Containers for each section -->
+  <div class="container" id="dashboardContainer" style="display:none;">
+    <h2>Welcome to Admin Dashboard!</h2>
+    <p>Use the navigation tabs to manage users or view system reports.</p>
+  </div>
+
+  <div class="container" id="profileContainer" style="margin-top:2rem;">
+    <h3>👤 Admin Profile</h3>
+    <p><strong>Name:</strong> Admin User</p>
+    <p><strong>Email:</strong> admin@dut.ac.za</p>
+    <p><strong>Role:</strong> admin</p>
+    <p><strong>Card UID:</strong> 00000000</p>
+  </div>
+
+  <div class="container" id="addUserContainer" style="display:none; margin-top:2rem;">
+    <h3>Add New User</h3>
+    <form id="addUserForm">
+      <input type="text" id="newName" placeholder="Full Name" required style="margin-bottom:5px; width:100%;">
+      <input type="email" id="newEmail" placeholder="Email" required style="margin-bottom:5px; width:100%;">
+      <input type="password" id="newPassword" placeholder="Password" required style="margin-bottom:5px; width:100%;">
+      <br></br>
+      <select id="newRole" required style="margin-bottom:5px; width:100%;">
+        <option value="" disabled selected>Select Role</option>
+        <option value="student">student</option>
+        <option value="lecturer">lecturer</option>
+        <option value="admin">admin</option>
+      </select>
+      <input type="text" id="newStudentNumber" placeholder="Student Number" style="margin-bottom:5px; width:100%;">
+      <input type="text" id="newCardUID" placeholder="Card UID" style="margin-bottom:5px; width:100%;">
+      <button type="submit">Add User</button>
+    </form>
+  </div>
+
+  <div class="container" id="usersTableContainer" style="display:none; margin-top:2rem;">
+    <h3>Manage Users</h3>
+    <input type="text" id="userSearch" placeholder="Search by name..." class="search-input" style="margin-bottom:10px; width:100%;">
+    <table class="user-table" style="width:100%; border-collapse: separate; border-spacing: 0 8px;">
+      <thead>
+        <tr>
+          <th style="padding:8px;">Name</th>
+          <th style="padding:8px;">Email</th>
+          <th style="padding:8px;">Role</th>
+          <th style="padding:8px;">Card UID</th>
+          <th style="padding:8px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="userTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="container" id="reportsContainer" style="display:none; margin-top:2rem;">
+    <h2>Reports</h2>
+    <div class="chart-container"><canvas id="lowAttendanceChart"></canvas></div>
+    <div class="chart-container"><canvas id="roleDistributionChart"></canvas></div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

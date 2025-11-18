@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecturer Dashboard</title>
+  <link rel="stylesheet" href="style.css?v=1.0.1" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <img src="icons/dut.png" alt="DUT Logo" class="dut-logo" />
+    <h1 class="portal-title">Lecturer Dashboard</h1>
+  </header>
+
+  <nav class="navbar">
+    <a href="#" id="dashboardTab">Dashboard</a>
+    <a href="#" id="attendanceTab">Mark Attendance</a>
+    <a href="#" id="reportsTab">Reports</a>
+    <a href="#" id="profileTab">Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+
+  <div class="container" id="lecturerContainer">
+    <h2>Loading lecturer information...</h2>
+  </div>
+
+  <script type="module" src="lecturer.js"></script>
+</body>
+</html>

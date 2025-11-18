@@ -1,0 +1,309 @@
+/* COMMON STYLES FOR ALL PAGES */
+
+/* Reset and base */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar styling for all pages */
+.navbar {
+  background-color: #4a90e2;
+  color: white;
+  padding: 1.5rem 2rem; /* more top/bottom space */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+/* DUT logo for all pages */
+.dut-logo {
+  height: 50px;
+  width: auto;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Centered title (only used on login page) */
+.portal-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  margin: 0;
+  font-weight: bold;
+  color: black;
+}
+
+/* --------------------------- */
+/* Navbar links styling */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  background-color: #4a90e2;
+  padding: 1rem 0;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #ffeb3b; /* hover effect */
+}
+
+/* --------------------------- */
+/* Responsive Navbar Fix */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .dut-logo {
+    height: 40px;
+    margin-bottom: 0.5rem;
+  }
+
+  .portal-title {
+    position: static;
+    transform: none;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  nav a {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .portal-title {
+    font-size: 1.3rem;
+  }
+
+  .dut-logo {
+    height: 35px;
+  }
+}
+
+/* Container for all pages */
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+  background-color: white;
+  position: relative;
+  z-index: 1;
+}
+
+/* Headings */
+h2 {
+  text-align: center;
+}
+
+/* Inputs and buttons (login only, but safe to keep global) */
+input, button {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  color: black; /* input text color */
+}
+
+/* Placeholder text black */
+input::placeholder {
+  color: black;
+  opacity: 1;
+}
+
+button {
+  background-color: #4a90e2;
+  color: black; /* login button text */
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #72aef5;
+}
+
+/* Error message */
+.error {
+  color: red;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Password container styling */
+.password-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-container input {
+  flex: 1;
+  width: auto;
+}
+
+#togglePassword {
+  width: auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #eee;
+  color: #333;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#togglePassword:hover {
+  background-color: #ddd;
+}
+
+/* LOGIN PAGE SPECIFIC STYLES */
+body.login-page {
+  background-image: url('Images/lecture.jpg'); /* only index.html */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* LOGIN PAGE SPECIFIC STYLES */
+body.login-page {
+  background-image: url('Images/lecture.jpg'); /* only index.html */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 80px; /* height of navbar */
+}
+
+/* Navbar fixed at top on login page */
+body.login-page .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  background-color: #4a90e2; /* solid blue, no transparency */
+}
+
+/* Login container */
+body.login-page .container {
+  max-width: 500px;
+  margin: 2rem auto; /* centered horizontally, a bit below navbar */
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+  background-color: white;
+  position: relative;
+  z-index: 2;
+}
+
+/* Remove overlay if not needed */
+body.login-page::before {
+  display: none; /* hide the dark overlay */
+}
+
+
+
+
+/* Dark overlay for readability */
+body.login-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.3);
+  z-index: 0;
+}
+
+/* Login container adjustments only for login page */
+body.login-page .container {
+  max-width: 500px;
+  margin: 6rem auto;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+  background-color: white;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.search-input {
+  margin-bottom: 15px;
+  padding: 8px 12px;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.student-table, .attendance-history {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table th, .student-table td,
+.attendance-history th, .attendance-history td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.clickable {
+  color: #007bff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.clickable:hover {
+  text-decoration: underline;
+}
+
+.student-details {
+  margin-top: 20px;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.chart-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+}
